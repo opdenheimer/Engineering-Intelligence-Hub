@@ -8,7 +8,10 @@ from langchain_community.llms import Ollama
 load_dotenv()
 
 # Database and Embeddings configuration
-DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql+psycopg2://postgres:password@localhost:5432/engineering_hub")
+DATABASE_URL = os.environ.get("DATABASE_URL")
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL environment variable not set.")
+
 engine = create_engine(DATABASE_URL)
 embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
