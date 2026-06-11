@@ -4,6 +4,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 import traceback
+from app.observability.tracing import setup_langsmith
+
+# Initialize LangSmith Tracing
+setup_langsmith()
 
 # Initialize FastAPI app
 app = FastAPI(title="Engineering Intelligence Hub")
@@ -28,8 +32,8 @@ class ChatResponse(BaseModel):
 @app.post("/api/chat", response_model=ChatResponse)
 async def chat_endpoint(request: ChatRequest):
     try:
-        from rag import get_chat_response
-        result = get_chat_response(request.query)
+        from app.rag.pipeline import run_rag_pipeline
+        result = run_rag_pipeline(request.query)
         return ChatResponse(
             answer=result["answer"],
             sources=result["sources"]
@@ -48,21 +52,11 @@ async def ingest_endpoint(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="Only .txt, .md, and .pdf files are supported.")
     
     try:
-        from rag import ingest_document
-        import io
+        from app.rag.ingestion import ingest_file
         content = await file.read()
         
-        text_content = ""
-        if file.filename.endswith('.pdf'):
-            import pypdf
-            pdf_reader = pypdf.PdfReader(io.BytesIO(content))
-            for page in pdf_reader.pages:
-                text_content += page.extract_text() + "\n\n"
-        else:
-            text_content = content.decode('utf-8')
-        
         # We simulate the file path using the uploaded filename
-        chunks_added = ingest_document(file.filename, text_content)
+        chunks_added = ingest_file(file.filename, content)
 
         
         return {"message": f"Successfully ingested {file.filename} into {chunks_added} chunks."}
