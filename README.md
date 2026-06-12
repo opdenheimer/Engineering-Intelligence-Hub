@@ -29,6 +29,11 @@ The entire application runs offline via `docker-compose`, ensuring ultimate priv
    - The top 4 documents are injected into a highly constrained system prompt.
    - The local Ollama LLM generates the final answer and cites its sources.
 
+### Observability (LangSmith)
+The entire RAG pipeline (Retrieval -> Rerank -> Generation) has been refactored into a highly modular structure (`app/rag/` and `app/observability/`) and is deeply instrumented using **LangSmith**.
+- Each step is wrapped with a `@traceable` decorator to capture latency, input context, and LLM outputs.
+- This provides full trace visibility for granular debugging of retrieval failures, reranking drops, or hallucinated generations.
+
 ---
 
 ## 🚀 How to Use (100% Local Deployment)
@@ -37,9 +42,11 @@ Because this project is fully containerized, you do not need to install Python, 
 
 ### Prerequisites
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+- A free [LangSmith API Key](https://smith.langchain.com/) for pipeline observability.
 
-### 1. Boot the Application
-Open your terminal in this project directory and run:
+### 1. Configuration & Boot
+1. Rename `.env.example` to `.env` and insert your `LANGCHAIN_API_KEY`.
+2. Open your terminal in this project directory and run:
 ```bash
 docker-compose up --build
 ```
