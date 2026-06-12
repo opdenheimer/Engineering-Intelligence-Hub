@@ -6,7 +6,7 @@ services:
     container_name: eng-hub-db
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: engineering_hub
     ports:
       - "5432:5432"
@@ -32,7 +32,7 @@ services:
     ports:
       - "8181:8181"
     environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:password@db:5432/engineering_hub
+      - DATABASE_URL=postgresql+psycopg2://postgres:${DB_PASSWORD}@db:5432/engineering_hub
       - OLLAMA_BASE_URL=http://ollama:11434
     depends_on:
       - db
