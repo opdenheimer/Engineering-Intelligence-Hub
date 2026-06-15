@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Intelligence Hub</title>
+    <meta name="description" content="AI-powered developer assistant and RAG system for internal documentation and code.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Feather Icons for lightweight SVGs -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-feather="cpu" class="logo-icon"></i>
+                    <span>EngHub</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i data-feather="message-square"></i>
+                    <span>Chat Assistant</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-feather="database"></i>
+                    <span>Data Sources</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-feather="git-commit"></i>
+                    <span>Incident Reports</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-feather="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot active"></span>
+                    <span class="status-text">Ollama Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="header-title">
+                    <h1>Engineering Intelligence</h1>
+                    <p>Context-aware RAG for your codebase and docs</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" title="Sync Knowledge Base">
+                        <i data-feather="refresh-cw"></i>
+                    </button>
+                    <div class="user-avatar">
+                        <span>PA</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Interface -->
+            <section class="chat-interface">
+                <div class="chat-history" id="chatHistory">
+                    <!-- Welcome Message -->
+                    <div class="message system-message">
+                        <div class="message-avatar">
+                            <i data-feather="cpu"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Welcome to the Engineering Intelligence Hub. I am connected to your local Supabase vector store and running via Ollama.</p>
+                            <p>You can ask me questions about internal architecture, codebase dependencies, or recent incident reports.</p>
+                            <div class="suggested-queries">
+                                <button class="chip">How does the new authentication flow work?</button>
+                                <button class="chip">Show me the API schema for User endpoints</button>
+                                <button class="chip">What caused the outage on Tuesday?</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <form id="chatForm" class="chat-form">
+                        <div class="input-wrapper">
+                            <button type="button" class="attachment-btn" title="Attach context">
+                                <i data-feather="paperclip"></i>
+                            </button>
+                            <input type="text" id="userInput" placeholder="Ask anything about your codebase..." autocomplete="off" required>
+                            <button type="submit" class="send-btn" id="sendBtn">
+                                <i data-feather="send"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="input-footer">
+                        <span>Responses generated locally via Ollama. Data remains strictly internal.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Knowledge</h2>
+                <button id="closeModalBtn" class="btn btn-secondary">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Upload a .txt, .md, or .pdf file to add it to the vector database. It will be automatically chunked and embedded.</p>
+                
+                <form id="uploadForm">
+                    <div class="file-drop-zone">
+                        <i data-feather="upload-cloud" class="upload-icon"></i>
+                        <p>Drag and drop a file, or click to select</p>
+                        <input type="file" id="fileInput" accept=".txt,.md,.pdf" required>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <div id="uploadStatus" class="upload-status"></div>
+                        <button type="submit" class="btn btn-primary" id="uploadBtn">Upload to Database</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Icons -->
+    <script>
+        feather.replace();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
